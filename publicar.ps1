@@ -11,7 +11,20 @@ $destino = $PSScriptRoot
 Write-Host "== 1/4 Copiando archivos ==" -ForegroundColor Cyan
 Copy-Item $origen (Join-Path $destino "index.html") -Force
 if (Test-Path $carpetaImgOrigen) {
-    Copy-Item $carpetaImgOrigen (Join-Path $destino "img") -Recurse -Force
+    # Importante: copiar el CONTENIDO de la carpeta, no la carpeta en sí.
+    # Si no, PowerShell anida el destino y queda img/img/...
+    $destImg = Join-Path $destino "img"
+    if (-not (Test-Path $destImg)) {
+        New-Item -ItemType Directory -Path $destImg | Out-Null
+    }
+    Copy-Item (Join-Path $carpetaImgOrigen "*") $destImg -Recurse -Force
+
+    # Limpia copias anidadas generadas por versiones anteriores
+    $anidada = Join-Path $destImg "img"
+    if (Test-Path $anidada) {
+        Remove-Item $anidada -Recurse -Force
+        Write-Host "   img/img eliminada (copia anidada)" -ForegroundColor Yellow
+    }
 }
 Write-Host "   index.html actualizado" -ForegroundColor Green
 
