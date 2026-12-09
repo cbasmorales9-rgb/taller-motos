@@ -1,0 +1,6 @@
+# robots.txt - Taller de Mecánica de Motos (Manizales)
+# "Robots, pasen todos. El mapa está aquí."
+User-agent: *
+Allow: /
+
+Sitemap: https://cbasmorales9-rgb.github.io/taller-motos/sitemap.xml
