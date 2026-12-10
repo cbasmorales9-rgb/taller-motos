@@ -6,10 +6,17 @@ $ErrorActionPreference = "Stop"
 
 $origen = "C:\Users\usuario\Documents\code\taller-de-mecanica-de-motos.html"
 $carpetaImgOrigen = "C:\Users\usuario\Documents\code\img"
+$carpetaRaiz = "C:\Users\usuario\Documents\code"
 $destino = $PSScriptRoot
 
 Write-Host "== 1/4 Copiando archivos ==" -ForegroundColor Cyan
 Copy-Item $origen (Join-Path $destino "index.html") -Force
+
+# Iconos del sitio: favicon.ico (barra/pestaña), icon.png y apple-touch-icon.png
+foreach ($n in @("favicon.ico", "icon.png", "apple-touch-icon.png")) {
+    $srcIcon = Join-Path $carpetaRaiz $n
+    if (Test-Path $srcIcon) { Copy-Item $srcIcon (Join-Path $destino $n) -Force }
+}
 if (Test-Path $carpetaImgOrigen) {
     # Importante: copiar el CONTENIDO de la carpeta, no la carpeta en sí.
     # Si no, PowerShell anida el destino y queda img/img/...
